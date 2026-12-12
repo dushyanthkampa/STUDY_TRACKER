@@ -1,0 +1,241 @@
+{
+  "entities": {
+    "UserStudyProfile": {
+      "title": "UserStudyProfile",
+      "description": "Student study profile, KPI summary metrics, and seeding state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner" },
+        "displayName": { "type": "string", "description": "Student display name" },
+        "roleSubtitle": { "type": "string", "description": "Program or year subtitle" },
+        "currentDay": { "type": "integer", "description": "Current day in the 121-day study plan" },
+        "totalDays": { "type": "integer", "description": "Total days in the roadmap" },
+        "focusedHoursTotal": { "type": "number", "description": "Total focused hours logged" },
+        "dailyTargetHours": { "type": "number", "description": "Daily target hours" },
+        "weeklyTargetHours": { "type": "number", "description": "Weekly target hours" },
+        "streakDays": { "type": "integer", "description": "Current consecutive study days streak" },
+        "xpEarned": { "type": "integer", "description": "Total XP earned" },
+        "topicsCompleted": { "type": "integer", "description": "Number of completed curriculum topics" },
+        "totalTopics": { "type": "integer", "description": "Total curriculum topics" },
+        "queuedForRevision": { "type": "integer", "description": "Topics queued for revision" },
+        "codingSolved": { "type": "integer", "description": "Coding problems solved" },
+        "avgMockScore": { "type": "integer", "description": "Average mock assessment score percentage" },
+        "quizzesTaken": { "type": "integer", "description": "Number of quizzes taken" },
+        "seeded": { "type": "boolean", "description": "Whether initial curriculum data was seeded" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "roleSubtitle",
+        "currentDay",
+        "totalDays",
+        "focusedHoursTotal",
+        "dailyTargetHours",
+        "weeklyTargetHours",
+        "streakDays",
+        "xpEarned",
+        "topicsCompleted",
+        "totalTopics",
+        "queuedForRevision",
+        "codingSolved",
+        "avgMockScore",
+        "quizzesTaken",
+        "seeded",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyTask": {
+      "title": "StudyTask",
+      "description": "A daily study task in the student's planner.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Task title" },
+        "durationMinutes": { "type": "integer", "description": "Estimated duration in minutes" },
+        "durationLabel": { "type": "string", "description": "Formatted duration label e.g. 60m" },
+        "tag": { "type": "string", "description": "Priority or category badge" },
+        "completed": { "type": "boolean", "description": "Whether the task is completed" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["title", "durationMinutes", "durationLabel", "tag", "completed", "createdAt", "updatedAt"]
+    },
+    "TimetableSlot": {
+      "title": "TimetableSlot",
+      "description": "An evening study block slot (7:00-11:00 PM).",
+      "type": "object",
+      "properties": {
+        "timeRange": { "type": "string", "description": "Slot time range" },
+        "activity": { "type": "string", "description": "Planned study activity" },
+        "status": { "type": "string", "enum": ["Completed", "In Progress", "Break", "Upcoming"], "description": "Slot status" },
+        "orderIndex": { "type": "integer", "description": "Display order index" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["timeRange", "activity", "status", "orderIndex", "createdAt", "updatedAt"]
+    },
+    "RoadmapPhase": {
+      "title": "RoadmapPhase",
+      "description": "One of the 10 AI/ML curriculum phases.",
+      "type": "object",
+      "properties": {
+        "phaseNumber": { "type": "integer", "description": "Phase number 1-10" },
+        "title": { "type": "string", "description": "Phase title" },
+        "completedTopics": { "type": "integer", "description": "Completed topic count" },
+        "totalTopics": { "type": "integer", "description": "Total topic count" },
+        "notes": { "type": "string", "description": "Key subtopics summary" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["phaseNumber", "title", "completedTopics", "totalTopics", "notes", "createdAt", "updatedAt"]
+    },
+    "StudyProject": {
+      "title": "StudyProject",
+      "description": "Hands-on AI/ML or Python engineering project.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Project title" },
+        "techStack": { "type": "string", "description": "Technologies used" },
+        "progressPercent": { "type": "integer", "description": "Completion percentage 0-100" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["title", "techStack", "progressPercent", "createdAt", "updatedAt"]
+    },
+    "StudyAssessment": {
+      "title": "StudyAssessment",
+      "description": "Upcoming deadline, mock test, or quiz.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Assessment title" },
+        "scheduleLabel": { "type": "string", "description": "Scheduled date and time" },
+        "badgeLabel": { "type": "string", "description": "Urgency or category pill label" },
+        "badgeTone": { "type": "string", "enum": ["error", "secondary", "warning", "success"], "description": "Pill semantic tone" },
+        "scorePercent": { "type": "integer", "description": "Score percentage when completed" },
+        "completed": { "type": "boolean", "description": "Whether completed" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["title", "scheduleLabel", "badgeLabel", "badgeTone", "scorePercent", "completed", "createdAt", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Recent study session or milestone event.",
+      "type": "object",
+      "properties": {
+        "description": { "type": "string", "description": "Activity summary" },
+        "timeLabel": { "type": "string", "description": "Human-readable time label" },
+        "iconType": { "type": "string", "enum": ["check", "timer", "revision"], "description": "Activity icon category" },
+        "hoursLogged": { "type": "number", "description": "Focused hours logged in this event" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" }
+      },
+      "required": ["description", "timeLabel", "iconType", "hoursLogged", "createdAt"]
+    },
+    "StudyNotification": {
+      "title": "StudyNotification",
+      "description": "Study reminder or system notification.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Notification title" },
+        "body": { "type": "string", "description": "Notification details" },
+        "timeLabel": { "type": "string", "description": "Time label" },
+        "read": { "type": "boolean", "description": "Read flag" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" }
+      },
+      "required": ["title", "body", "timeLabel", "read", "createdAt"]
+    },
+    "RoadmapChecklistItem": {
+      "title": "RoadmapChecklistItem",
+      "description": "An interactive curriculum checklist topic belonging to one of the 10 AI/ML roadmap phases.",
+      "type": "object",
+      "properties": {
+        "phaseNumber": { "type": "integer", "description": "Parent phase number 1-10" },
+        "title": { "type": "string", "description": "Curriculum topic title" },
+        "completed": { "type": "boolean", "description": "Whether topic is checked off" },
+        "orderIndex": { "type": "integer", "description": "Display order within the phase" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["phaseNumber", "title", "completed", "orderIndex", "createdAt", "updatedAt"]
+    },
+    "StudyFlashcard": {
+      "title": "StudyFlashcard",
+      "description": "An AI-generated or custom ML/coding flashcard with SM-2 spaced repetition state.",
+      "type": "object",
+      "properties": {
+        "question": { "type": "string", "description": "Front prompt or concept question" },
+        "answer": { "type": "string", "description": "Concise conceptual answer" },
+        "codeSnippet": { "type": "string", "description": "Optional Python/SQL/PyTorch snippet" },
+        "topicTag": { "type": "string", "description": "Topic or category tag" },
+        "phaseNumber": { "type": "integer", "description": "Roadmap phase 1-10, or 0 for custom topics" },
+        "easeFactor": { "type": "number", "description": "SM-2 ease factor >= 1.3" },
+        "intervalDays": { "type": "integer", "description": "Current review interval in days" },
+        "repetitions": { "type": "integer", "description": "Consecutive successful repetitions" },
+        "lapses": { "type": "integer", "description": "Total lapses count" },
+        "dueAtMillis": { "type": "integer", "description": "Next due review timestamp in epoch millis" },
+        "lastReviewedAtMillis": { "type": "integer", "description": "Last reviewed timestamp in epoch millis" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": [
+        "question",
+        "answer",
+        "codeSnippet",
+        "topicTag",
+        "phaseNumber",
+        "easeFactor",
+        "intervalDays",
+        "repetitions",
+        "lapses",
+        "dueAtMillis",
+        "lastReviewedAtMillis",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserStudyProfile" },
+      "description": "Per-user study profile and aggregate KPI metrics."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/StudyTask" },
+      "description": "User's study planner tasks."
+    },
+    "/users/{userId}/timetableSlots/{slotId}": {
+      "schema": { "$ref": "#/entities/TimetableSlot" },
+      "description": "User's evening timetable slots."
+    },
+    "/users/{userId}/phases/{phaseId}": {
+      "schema": { "$ref": "#/entities/RoadmapPhase" },
+      "description": "User's 10-phase AI/ML curriculum roadmap progress."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/StudyProject" },
+      "description": "User's active AI/ML engineering projects."
+    },
+    "/users/{userId}/assessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/StudyAssessment" },
+      "description": "User's deadlines, mock tests, and quizzes."
+    },
+    "/users/{userId}/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "User's study activity and focus session history."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/StudyNotification" },
+      "description": "User's study notifications."
+    },
+    "/users/{userId}/roadmapItems/{itemId}": {
+      "schema": { "$ref": "#/entities/RoadmapChecklistItem" },
+      "description": "Interactive checklist topics for the 10-phase AI/ML curriculum roadmap."
+    },
+    "/users/{userId}/flashcards/{cardId}": {
+      "schema": { "$ref": "#/entities/StudyFlashcard" },
+      "description": "AI-generated ML/coding flashcards with SM-2 spaced repetition state."
+    }
+  }
+}
